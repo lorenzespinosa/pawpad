@@ -137,15 +137,34 @@ enum SelfTest {
         }
         for dimmed in [false, true] {
             let paw = Brand.menuBarPaw(dimmed: dimmed)
+            expect(isDrawn(paw), dimmed ? "the paused paw is drawn" : "the menu bar paw is drawn")
             save(Image(nsImage: paw).resizable().frame(width: 180, height: 180).padding(20),
                  dimmed ? "menubar-paused" : "menubar", in: folder)
         }
         save(NoticeView(text: "The shortcut “Morning” didn’t run", symbol: "exclamationmark.triangle"), "notice", in: folder)
     }
 
+    /// The paw at menu bar size: something in the middle of the pad, and
+    /// nothing in the slit below it or in the corner.
+    private static func isDrawn(_ paw: NSImage) -> Bool {
+        let side = 72
+        guard let bitmap = NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: side, pixelsHigh: side, bitsPerSample: 8, samplesPerPixel: 4,
+            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return false }
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+        paw.draw(in: NSRect(x: 0, y: 0, width: side, height: side))
+        NSGraphicsContext.restoreGraphicsState()
+        func ink(_ x: Double, _ y: Double) -> Double {
+            Double(bitmap.colorAt(x: Int((x - 62) / 900 * Double(side)), y: Int((y - 62) / 900 * Double(side)))?.alphaComponent ?? 0)
+        }
+        return ink(512, 560) > 0.3 && ink(396, 214) > 0.3 && ink(512, 722) < 0.1 && ink(80, 80) < 0.1
+    }
+
     @MainActor
     private static func save(_ view: some View, _ name: String, in folder: URL) {
-        let host = NSHostingView(rootView: view)
+        // The window's own background is not part of its view's picture.
+        let host = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor)))
         let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: 60, y: 60), size: host.fittingSize),
                               styleMask: [.titled], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false

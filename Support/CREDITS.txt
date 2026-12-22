@@ -1,0 +1,13 @@
+Pawpad
+Copyright (C) 2026 Lorenz Leslie Espinosa
+
+Middle click and the edge gestures reuse code from Vorssaint, changed for
+Pawpad in 2026.
+Copyright (C) 2026 Vorssaint
+https://github.com/vorssaint/vorssaint-utils
+
+Pawpad is a separate app and is not endorsed by Vorssaint.
+
+Both are free software under the GNU General Public License, version 3 or
+later. They come with no warranty. The full license is in the LICENSE file
+next to this one.

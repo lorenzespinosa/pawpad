@@ -348,7 +348,7 @@ private struct GeneralSettings: View {
         }
         Section {
             LabeledContent("Version", value: Brand.version)
-            Text("Free software under GPL-3.0-or-later. Middle click and the edge gestures build on Vorssaint by its contributors.")
+            Text("Free software under GPL-3.0-or-later. Credits are in the README.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

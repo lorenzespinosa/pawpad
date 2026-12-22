@@ -31,6 +31,6 @@
 	<key>NSAppleEventsUsageDescription</key>
 	<string>A command you gave to a trick wants to control another app.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Lorenz Leslie Espinosa and Vorssaint contributors. GPL-3.0-or-later.</string>
+	<string>© 2026 Lorenz Leslie Espinosa and others. GPL-3.0-or-later.</string>
 </dict>
 </plist>

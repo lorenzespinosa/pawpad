@@ -29,6 +29,8 @@ build_app() {
     cp "$binary" "$APP/Contents/MacOS/Pawpad"
     cp Support/Info.plist "$APP/Contents/Info.plist"
     cp LICENSE "$APP/Contents/Resources/LICENSE"
+    # Every copy of the app carries the notices of the code it reuses.
+    cp Support/CREDITS.txt "$APP/Contents/Resources/CREDITS.txt"
     if [[ -n "${PAWPAD_BUILD_NUMBER:-}" ]]; then
         /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $PAWPAD_BUILD_NUMBER" "$APP/Contents/Info.plist"
     fi

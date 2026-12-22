@@ -348,7 +348,7 @@ private struct GeneralSettings: View {
         }
         Section {
             LabeledContent("Version", value: Brand.version)
-            Text("Free software under GPL-3.0-or-later. Credits are in the README.")
+            Text("Free software under GPL-3.0-or-later. Credits are included with the app.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

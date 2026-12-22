@@ -52,9 +52,10 @@ final class Preferences: ObservableObject {
         set { defaults.set(newValue, forKey: Key.sawWelcome) }
     }
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
 
-    private init() {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         edges = .decode(defaults.data(forKey: Key.edges))
         middleClick = defaults.object(forKey: Key.middleClick) as? Bool ?? true
         tapFingers = MiddleClickSupport.sanitizedTapFingers(defaults.integer(forKey: Key.tapFingers))

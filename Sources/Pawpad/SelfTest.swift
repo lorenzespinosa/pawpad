@@ -127,12 +127,15 @@ enum SelfTest {
     @MainActor
     private static func pictures(to folder: URL) {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        NSApp.finishLaunching()
+        let preferences = examplePreferences()
         for scheme in [NSAppearance.Name.aqua, .darkAqua] {
             NSApp.appearance = NSAppearance(named: scheme)
             let suffix = scheme == .aqua ? "light" : "dark"
-            save(WelcomeView(openSettings: {}, done: {}), "welcome-\(suffix)", in: folder)
+            save(WelcomeView(openSettings: {}, done: {}), "welcome-\(suffix)", title: "Welcome to Pawpad", in: folder)
             for tab in SettingsTab.allCases {
-                save(SettingsView(preferences: .shared, tab: tab).frame(height: 760), "settings-\(tab.rawValue)-\(suffix)", in: folder)
+                save(SettingsView(preferences: preferences, tab: tab).frame(height: 760), "settings-\(tab.rawValue)-\(suffix)",
+                     title: "Pawpad Settings", resizable: true, in: folder)
             }
         }
         for dimmed in [false, true] {
@@ -142,6 +145,22 @@ enum SelfTest {
                  dimmed ? "menubar-paused" : "menubar", in: folder)
         }
         save(NoticeView(text: "The shortcut “Morning” didn’t run", symbol: "exclamationmark.triangle"), "notice", in: folder)
+    }
+
+    /// A few tricks to look at, kept apart from the ones this Mac really uses.
+    private static func examplePreferences() -> Preferences {
+        let name = "com.lorenzespinosa.pawpad.selftest"
+        guard let defaults = UserDefaults(suiteName: name) else { return .shared }
+        defer { defaults.removePersistentDomain(forName: name) }
+        var edges = TrackpadEdgeSettings()
+        edges.sections = [
+            TrackpadSection.topLeft.rawValue: TrickAction(kind: .missionControl),
+            TrackpadSection.topRight.rawValue: TrickAction(kind: .mute),
+            TrackpadSection.bottomLeft.rawValue: TrickAction(kind: .playPause),
+            TrackpadSection.bottomRight.rawValue: TrickAction(kind: .shortcut, target: "Good morning"),
+        ]
+        defaults.set(edges.encoded(), forKey: "edges")
+        return Preferences(defaults: defaults)
     }
 
     /// The paw at menu bar size: something in the middle of the pad, and
@@ -161,23 +180,56 @@ enum SelfTest {
         return ink(512, 560) > 0.3 && ink(396, 214) > 0.3 && ink(512, 722) < 0.1 && ink(80, 80) < 0.1
     }
 
+    /// Like `wait`, but handles events too, which is how the app becomes the
+    /// active one and its windows get their colors.
     @MainActor
-    private static func save(_ view: some View, _ name: String, in folder: URL) {
+    private static func settle(_ seconds: Double) {
+        let end = Date(timeIntervalSinceNow: seconds)
+        while let event = NSApp.nextEvent(matching: .any, until: end, inMode: .default, dequeue: true) {
+            NSApp.sendEvent(event)
+        }
+    }
+
+    /// Draws a view in a window of its own, at twice its size so it stays
+    /// sharp on a Retina display. A framed picture has the title bar too.
+    @MainActor
+    private static func save(_ view: some View, _ name: String, title: String? = nil, resizable: Bool = false,
+                             in folder: URL) {
         // The window's own background is not part of its view's picture.
         let host = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor)))
-        let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: 60, y: 60), size: host.fittingSize),
-                              styleMask: [.titled], backing: .buffered, defer: false)
+        let window = PictureWindow(contentRect: NSRect(origin: NSPoint(x: 60, y: 60), size: host.fittingSize),
+                                   styleMask: resizable ? [.titled, .closable, .miniaturizable, .resizable] : [.titled, .closable],
+                                   backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
+        window.title = title ?? ""
         window.contentView = host
-        window.orderFrontRegardless()
-        wait(0.35)
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+        settle(0.3)
+        // A text field would otherwise show its words selected.
+        window.makeFirstResponder(nil)
+        settle(0.2)
         defer { window.orderOut(nil) }
-        guard let picture = host.bitmapImageRepForCachingDisplay(in: host.bounds) else {
+        let drawn: NSView = title == nil ? host : host.superview ?? host
+        let size = drawn.bounds.size
+        guard let picture = NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else {
             expect(false, "drew \(name)")
             return
         }
-        host.cacheDisplay(in: host.bounds, to: picture)
+        picture.size = size
+        drawn.cacheDisplay(in: drawn.bounds, to: picture)
         let data = picture.representation(using: .png, properties: [:])
         expect(data != nil && (try? data?.write(to: folder.appendingPathComponent("\(name).png"))) != nil, "drew \(name)")
     }
+}
+
+/// Looks like the window in use on a Retina display, whatever the Mac that
+/// draws it has.
+private final class PictureWindow: NSWindow {
+    override var isKeyWindow: Bool { true }
+    override var isMainWindow: Bool { true }
+    override var backingScaleFactor: CGFloat { 2 }
 }

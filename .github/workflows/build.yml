@@ -1,13 +1,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 name: Build
 
-# Mac runners use up the free minutes quickly, so only a change to the app
-# itself starts one, and a newer push replaces a build still running.
+# Only a change to the app itself starts a Mac, and a newer push replaces a
+# build still running. A pull request from a fork gets no secrets, so its build
+# is signed ad hoc.
 on:
   push:
     branches: [main, "feat/**", "fix/**"]
     # A version tag also publishes a release. The paths below don't apply to it.
     tags: ["v*"]
+    paths:
+      - "Sources/**"
+      - "Tests/**"
+      - "Support/**"
+      - "tools/**"
+      - "Package.swift"
+      - "build.sh"
+      - ".github/workflows/build.yml"
+  pull_request:
     paths:
       - "Sources/**"
       - "Tests/**"

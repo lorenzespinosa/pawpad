@@ -101,6 +101,8 @@ enum SystemVolume {
         var address = address(selector, scope, element)
         guard AudioObjectHasProperty(object, &address) else { return false }
         var size = UInt32(MemoryLayout<Value>.size)
-        return AudioObjectGetPropertyData(object, &address, 0, nil, &size, &value) == noErr
+        return withUnsafeMutablePointer(to: &value) {
+            AudioObjectGetPropertyData(object, &address, 0, nil, &size, $0) == noErr
+        }
     }
 }

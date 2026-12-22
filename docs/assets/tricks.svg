@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="t d">
+<title id="t">Three Pawpad tricks</title>
+<desc id="d">A finger slides up the right edge of a trackpad and the volume bar on the screen rises. A double-tap in the top right corner mutes the sound. Three fingers press the trackpad and a link opens in a new tab.</desc>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. A drawing, not a recording: one 12 second loop. -->
+<defs>
+  <radialGradient id="glow" cx="1" cy="0" r="1.1"><stop offset="0" stop-color="#6b2438"/><stop offset=".6" stop-color="#241a20"/><stop offset="1" stop-color="#14181b"/></radialGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a97"/><stop offset="1" stop-color="#8f1f3d"/></linearGradient>
+  <clipPath id="pad"><rect x="60" y="82" width="380" height="248" rx="22"/></clipPath>
+  <clipPath id="bar"><rect x="858" y="140" width="22" height="132" rx="11"/></clipPath>
+  <g id="paw"><ellipse cx="214" cy="330" rx="62" ry="82" transform="rotate(-22 214 330)"/><ellipse cx="396" cy="214" rx="68" ry="92" transform="rotate(-7 396 214)"/><ellipse cx="628" cy="214" rx="68" ry="92" transform="rotate(7 628 214)"/><ellipse cx="810" cy="330" rx="62" ry="82" transform="rotate(22 810 330)"/><rect x="222" y="410" width="580" height="420" rx="120"/></g>
+  <g id="speaker"><path d="M-9-3.5h4.5L1-8.5v17l-5.5-5H-9z" fill="currentColor"/></g>
+  <g id="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5-3.5a5 5 0 0 1 0 7M8-6.5a9.5 9.5 0 0 1 0 13"/></g>
+  <g id="slash" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5-3.5l6 7m0-7l-6 7"/></g>
+</defs>
+<style>
+  text{font:600 17px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-anchor:middle}
+  .a{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .rose{fill:#ff7a97}.finger{fill:#ff7a97;opacity:0}
+  .step{opacity:.6}
+  .s1{animation-name:s1;opacity:1}.s2{animation-name:s2}.s3{animation-name:s3}
+  @keyframes s1{0%,31%{opacity:1}34%,97%{opacity:.6}100%{opacity:1}}
+  @keyframes s2{0%,32%{opacity:.6}35%,60%{opacity:1}63%,100%{opacity:.6}}
+  @keyframes s3{0%,61%{opacity:.6}64%,96%{opacity:1}99%,100%{opacity:.6}}
+  .slide{animation-name:slide;opacity:.9;transform:translateY(-90px)}
+  @keyframes slide{0%,2%{opacity:0;transform:none}5%{opacity:.9;transform:none}23%{opacity:.9;transform:translateY(-140px)}27%,100%{opacity:0;transform:translateY(-140px)}}
+  .strip{opacity:.24;animation-name:strip}
+  @keyframes strip{0%,4%{opacity:.24}7%,23%{opacity:.55}28%,100%{opacity:.24}}
+  .osd{animation-name:osd;opacity:1}
+  @keyframes osd{0%,5%{opacity:0}7%,30%{opacity:1}33%,46%{opacity:0}47.5%,57%{opacity:1}60%,100%{opacity:0}}
+  .fill{transform-origin:869px 272px;transform:scaleY(.66);animation-name:fill}
+  @keyframes fill{0%,5%{transform:scaleY(.25)}23%,96%{transform:scaleY(.84)}100%{transform:scaleY(.25)}}
+  .loud{animation-name:loud}.muted{animation-name:muted;opacity:0}
+  @keyframes loud{0%,40%{opacity:1}41%,99%{opacity:0}100%{opacity:1}}
+  @keyframes muted{0%,40%{opacity:0}41%,99%{opacity:1}100%{opacity:0}}
+  .tap{animation-name:tap}
+  @keyframes tap{0%,37%{opacity:0;transform:none}38.5%,40%{opacity:.95}41.5%,43%{opacity:0}44.5%,46%{opacity:.95}48%,100%{opacity:0}}
+  .ring{fill:none;stroke:#ff7a97;stroke-width:3;opacity:0;transform-origin:416px 106px;animation-name:ring}
+  @keyframes ring{0%,45%{opacity:0;transform:scale(.6)}46%{opacity:.9;transform:scale(.8)}53%,100%{opacity:0;transform:scale(1.9)}}
+  .corner{animation-name:corner;fill:#fff;fill-opacity:.1}
+  @keyframes corner{0%,45%{fill-opacity:.1}46.5%,52%{fill-opacity:.5}57%,100%{fill-opacity:.1}}
+  .three{animation-name:three}
+  @keyframes three{0%,65%{opacity:0;transform:scale(1.08)}68%,70%{opacity:.6;transform:scale(1)}72%,75%{opacity:1;transform:scale(.93)}78%{opacity:.6;transform:scale(1)}82%,100%{opacity:0;transform:scale(1.08)}}
+  .three,.press{transform-origin:236px 206px}
+  .press{animation-name:press;fill:#fff;opacity:0}
+  @keyframes press{0%,71%{opacity:0}72.5%,75%{opacity:.09}80%,100%{opacity:0}}
+  .newtab{animation-name:newtab;opacity:0}
+  @keyframes newtab{0%,72%{opacity:0;transform:translateX(-14px)}75%,96%{opacity:1;transform:none}98.5%,100%{opacity:0;transform:none}}
+  .pointer{animation-name:pointer}
+  @keyframes pointer{0%,60%{transform:translate(70px,64px)}66%,96%{transform:none}100%{transform:translate(70px,64px)}}
+  .link{animation-name:link}
+  @keyframes link{0%,65%{fill:#c42c52;fill-opacity:.75}67%,82%{fill:#c42c52;fill-opacity:1}88%,100%{fill:#c42c52;fill-opacity:.75}}
+  @media (prefers-reduced-motion:reduce){.a{animation:none}}
+</style>
+<rect width="960" height="460" rx="28" fill="url(#glow)"/>
+
+<!-- The trackpad -->
+<g clip-path="url(#pad)">
+  <rect x="60" y="82" width="380" height="248" fill="#fff" fill-opacity=".07"/>
+  <rect class="rose" x="60" y="82" width="32" height="248" opacity=".24"/>
+  <rect class="rose strip a" x="408" y="82" width="32" height="248"/>
+  <rect class="press a" x="60" y="82" width="380" height="248"/>
+</g>
+<rect x="60" y="82" width="380" height="248" rx="22" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<g fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="1.5" stroke-dasharray="5 5"><rect x="65" y="87" width="38" height="38" rx="10"/><rect x="65" y="287" width="38" height="38" rx="10"/><rect x="397" y="287" width="38" height="38" rx="10"/><rect x="200" y="87" width="100" height="28" rx="10"/><rect x="200" y="297" width="100" height="28" rx="10"/></g>
+<rect class="corner a" x="397" y="87" width="38" height="38" rx="10" stroke="#ff7a97" stroke-width="2.2"/>
+<g color="#fff" transform="translate(415 106)"><use href="#speaker"/><use href="#slash"/></g>
+<g color="#ff7a97" transform="translate(422 206)"><use href="#speaker"/><use href="#waves"/></g>
+<g transform="translate(76 206)" stroke="#ff7a97" stroke-width="2.2" stroke-linecap="round"><circle r="4" fill="#ff7a97" stroke="none"/><path d="M0-10v2M0 8v2M-10 0h2M8 0h2M-7-7l1.400 1.400M5.600 5.600L7 7M7-7L5.600-5.600M-5.600 5.600L-7 7"/></g>
+<circle class="finger slide a" cx="424" cy="296" r="15"/>
+<circle class="finger tap a" cx="416" cy="106" r="15"/>
+<circle class="ring a" cx="416" cy="106" r="20"/>
+<g class="three a" opacity="0"><circle class="rose" cx="188" cy="216" r="15"/><circle class="rose" cx="236" cy="194" r="15"/><circle class="rose" cx="284" cy="212" r="15"/></g>
+
+<!-- The screen -->
+<rect x="500" y="72" width="400" height="268" rx="16" fill="#0b0d0f" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<rect x="508" y="80" width="384" height="252" rx="9" fill="url(#desk)"/>
+<path d="M508 98V89a9 9 0 0 1 9-9h366a9 9 0 0 1 9 9v9z" fill="#14181b" fill-opacity=".35"/>
+<use href="#paw" fill="#fff" transform="translate(858 82) scale(.0137)"/>
+<g fill="#fff" fill-opacity=".8"><rect x="518" y="87" width="22" height="4" rx="2"/><rect x="546" y="87" width="16" height="4" rx="2"/><rect x="568" y="87" width="16" height="4" rx="2"/></g>
+<g>
+  <rect x="546" y="122" width="280" height="184" rx="11" fill="#f6f7f8"/>
+  <path d="M546 152v-19a11 11 0 0 1 11-11h258a11 11 0 0 1 11 11v19z" fill="#e3e6e9"/>
+  <g fill="#b6bcc2"><circle cx="561" cy="137" r="4"/><circle cx="574" cy="137" r="4"/><circle cx="587" cy="137" r="4"/></g>
+  <path d="M602 152v-14a7 7 0 0 1 7-7h70a7 7 0 0 1 7 7v14z" fill="#f6f7f8"/><rect x="613" y="140" width="46" height="4" rx="2" fill="#59636b"/>
+  <g class="newtab a"><path d="M692 152v-14a7 7 0 0 1 7-7h70a7 7 0 0 1 7 7v14z" fill="#ff7a97"/><rect x="703" y="140" width="46" height="4" rx="2" fill="#fff"/></g>
+  <g fill="#14181b"><rect x="566" y="172" width="120" height="9" rx="4.5"/><g fill-opacity=".2"><rect x="566" y="196" width="220" height="6" rx="3"/><rect x="566" y="211" width="196" height="6" rx="3"/><rect x="566" y="258" width="210" height="6" rx="3"/><rect x="566" y="273" width="150" height="6" rx="3"/></g></g>
+  <rect class="link a" x="566" y="232" width="112" height="7" rx="3.5" fill="#c42c52"/><rect x="566" y="242" width="112" height="1.5" fill="#c42c52" fill-opacity=".6"/>
+</g>
+<path class="pointer a" d="M650 236v19l4.600-4.2 3 7 3.400-1.5-3-6.800h6.2z" fill="#14181b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+<g class="osd a">
+  <g clip-path="url(#bar)"><rect x="858" y="140" width="22" height="132" fill="#14181b" fill-opacity=".72"/><g class="loud a"><rect class="fill a" x="858" y="140" width="22" height="132" fill="#fff" fill-opacity=".92"/></g><g class="muted a"><rect x="858" y="161" width="22" height="111" fill="#fff" fill-opacity=".36"/></g></g>
+  <g transform="translate(868 258) scale(.72)" color="#59636b"><g class="loud a"><use href="#speaker"/><use href="#waves"/></g><g class="muted a" color="#fff"><use href="#speaker"/><use href="#slash"/></g></g>
+</g>
+
+<!-- What is happening -->
+<g fill="#fff">
+  <g class="step s1 a"><rect x="60" y="376" width="248" height="46" rx="23" fill-opacity=".12"/><text x="184" y="405">Slide an edge</text></g>
+  <g class="step s2 a"><rect x="340" y="376" width="264" height="46" rx="23" fill-opacity=".12"/><text x="472" y="405">Double-tap a corner</text></g>
+  <g class="step s3 a"><rect x="636" y="376" width="264" height="46" rx="23" fill-opacity=".12"/><text x="768" y="405">Press with three fingers</text></g>
+</g>
+</svg>

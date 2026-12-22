@@ -1,0 +1,62 @@
+name: Something isn't working
+description: A trick doesn't work, or runs when it shouldn't.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting this. [Troubleshooting](https://github.com/lorenzespinosa/pawpad/blob/main/docs/TROUBLESHOOTING.md) has quick fixes for the most common problems.
+  - type: dropdown
+    id: trick
+    attributes:
+      label: What is it about?
+      options:
+        - Sliding an edge
+        - Double-tapping a spot
+        - Middle click
+        - Swipes
+        - Settings or the menu bar icon
+        - Installing or opening Pawpad
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: I slid the right edge up. I expected the volume to go up, but…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I see it too?
+      placeholder: |
+        1. Open Safari
+        2. …
+  - type: input
+    id: version
+    attributes:
+      label: Pawpad version
+      description: It's under Settings > General.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.1"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and trackpad
+      placeholder: MacBook Air M2, built-in trackpad
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: For example other trackpad or window apps you use, or a screen recording. Leave out anything private.

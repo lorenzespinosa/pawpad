@@ -1,0 +1,20 @@
+name: Suggest a trick
+description: An idea for a new trick, or for making one better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to do?
+      placeholder: When I'm in a call, I'd like to…
+    validations:
+      required: true
+  - type: textarea
+    id: trick
+    attributes:
+      label: How would the trick work?
+      description: Where do the fingers go, and what happens?
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?

@@ -12,6 +12,8 @@ if [[ -z "${PAWPAD_SIGNING_P12:-}" || -z "${PAWPAD_SIGNING_PASSWORD:-}" ]]; then
     exit 0
 fi
 
+# A secret read from a file can carry the file's last line break.
+PASSWORD="${PAWPAD_SIGNING_PASSWORD%$'\n'}"
 KEYCHAIN="$RUNNER_TEMP/pawpad.keychain-db"
 KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
 CERTIFICATE="$RUNNER_TEMP/pawpad.p12"
@@ -21,7 +23,7 @@ print -rn -- "$PAWPAD_SIGNING_P12" | base64 -d > "$CERTIFICATE"
 security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
 security set-keychain-settings "$KEYCHAIN"
 security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
-security import "$CERTIFICATE" -k "$KEYCHAIN" -P "$PAWPAD_SIGNING_PASSWORD" -T /usr/bin/codesign
+security import "$CERTIFICATE" -k "$KEYCHAIN" -P "$PASSWORD" -T /usr/bin/codesign
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
 security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
 echo "PAWPAD_SIGN_IDENTITY=Pawpad Signing" >> "$GITHUB_ENV"

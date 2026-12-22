@@ -39,11 +39,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// One reader hands every frame to each feature. Set before the first start.
+    /// The edges come last: they may have to ask the window server something
+    /// when a finger lands, and middle click's finger count must not wait on it.
     static func connect() {
         TouchReader.onFrame = { key, frame in
-            TrackpadEdgeService.shared.read(frame, from: key)
             MiddleClickService.shared.read(frame, from: key)
             TouchDisplay.shared.read(frame)
+            TrackpadEdgeService.shared.read(frame, from: key)
         }
         TouchReader.onPadsChanged = {
             TrackpadEdgeService.shared.padsChanged()
